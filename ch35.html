@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Activities</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Slideshow */
+        .slideshow {
+            margin: 30px;
+        }
+
+        .slideshow img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        /* Hamburger Menu */
+        .menu {
+            background-color: #333;
+            padding: 15px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+        }
+
+        #links {
+            display: none;
+        }
+
+        /* Search List */
+        .search {
+            margin: 30px;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Activities</h1>
+
+    <!-- Slideshow -->
+    <h2>Slideshow</h2>
+
+    <div class="slideshow">
+        <img id="slide" src="https://picsum.photos/id/1015/300/200">
+
+        <br>
+
+        <button onclick="previous()">Previous</button>
+        <button onclick="next()">Next</button>
+    </div>
+
+    <!-- Hamburger Menu -->
+    <h2>Hamburger Menu</h2>
+
+    <div class="menu">
+        <button onclick="toggleMenu()">☰ Menu</button>
+
+        <div id="links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
+    <!-- Filter/Search List -->
+    <h2>Search List</h2>
+
+    <div class="search">
+        <input type="text" id="search" placeholder="Search a name..."
+        onkeyup="searchNames()">
+
+        <ul id="names">
+            <li>Anna</li>
+            <li>John</li>
+            <li>Maria</li>
+            <li>David</li>
+            <li>Emma</li>
+        </ul>
+    </div>
+
+    <script>
+
+        // Slideshow
+
+        let images = [
+            "https://picsum.photos/id/1015/300/200",
+            "https://picsum.photos/id/1016/300/200",
+            "https://picsum.photos/id/1018/300/200"
+        ];
+
+        let index = 0;
+
+        function next() {
+            index++;
+
+            if (index >= images.length) {
+                index = 0;
+            }
+
+            document.getElementById("slide").src = images[index];
+        }
+
+        function previous() {
+            index--;
+
+            if (index < 0) {
+                index = images.length - 1;
+            }
+
+            document.getElementById("slide").src = images[index];
+        }
+
+
+        // Hamburger Menu
+
+        function toggleMenu() {
+            let menu = document.getElementById("links");
+
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+
+
+        // Search List
+
+        function searchNames() {
+            let input = document.getElementById("search").value.toLowerCase();
+
+            let names = document.getElementById("names").getElementsByTagName("li");
+
+            for (let i = 0; i < names.length; i++) {
+
+                let name = names[i].textContent.toLowerCase();
+
+                if (name.includes(input)) {
+                    names[i].style.display = "";
+                } else {
+                    names[i].style.display = "none";
+                }
+            }
+        }
+
+    </script>
+
+</body>
+</html>

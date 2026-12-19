@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reaction Time Game</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        #circle {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+            display: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Reaction Time Game</h1>
+    <p>Click the circle as fast as you can!</p>
+
+    <div id="circle"></div>
+
+    <p id="result"></p>
+
+    <script>
+
+        let startTime;
+
+        function showCircle() {
+
+            let circle = document.getElementById("circle");
+
+            let x = Math.random() * (window.innerWidth - 120);
+            let y = Math.random() * (window.innerHeight - 120);
+
+            let colors = ["red", "blue", "green", "purple", "orange"];
+
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+            circle.style.left = x + "px";
+            circle.style.top = y + "px";
+            circle.style.backgroundColor = randomColor;
+
+            circle.style.display = "block";
+
+            startTime = Date.now();
+        }
+
+        function hideCircle() {
+            document.getElementById("circle").style.display = "none";
+
+            setTimeout(showCircle, Math.random() * 2000 + 1000);
+        }
+
+        document.getElementById("circle").onclick = function() {
+
+            let endTime = Date.now();
+
+            let reactionTime = endTime - startTime;
+
+            document.getElementById("result").textContent =
+                "Your reaction time is " + reactionTime + " ms!";
+
+            hideCircle();
+        };
+
+        setTimeout(showCircle, 1000);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Highlight List Items</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <h2>My List</h2>
+
+    <ul>
+        <li>Apple</li>
+        <li>Banana</li>
+        <li>Orange</li>
+        <li>Strawberry</li>
+        <li>Watermelon</li>
+    </ul>
+
+    <button id="highlight">Highlight Items</button>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#highlight").click(function() {
+
+                $("li:visible").css("background-color", "yellow");
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

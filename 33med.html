@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Name and Age Form</title>
+</head>
+<body>
+
+    <form onsubmit="return checkForm()">
+
+        <label>Name:</label>
+        <input type="text" id="name" oninput="checkName()">
+        <span id="nameError" style="color:red;"></span>
+
+        <br><br>
+
+        <label>Age:</label>
+        <input type="text" id="age" oninput="checkAge()">
+        <span id="ageError" style="color:red;"></span>
+
+        <br><br>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script>
+        function checkName() {
+            let name = document.getElementById("name").value;
+
+            if (/^[a-zA-Z ]+$/.test(name)) {
+                document.getElementById("nameError").textContent = "";
+                return true;
+            } else {
+                document.getElementById("nameError").textContent = "Only letters allowed!";
+                return false;
+            }
+        }
+
+        function checkAge() {
+            let age = document.getElementById("age").value;
+
+            if (age !== "" && !isNaN(Number(age))) {
+                document.getElementById("ageError").textContent = "";
+                return true;
+            } else {
+                document.getElementById("ageError").textContent = "Only numbers allowed!";
+                return false;
+            }
+        }
+
+        function checkForm() {
+            let nameValid = checkName();
+            let ageValid = checkAge();
+
+            if (nameValid && ageValid) {
+                alert("Form submitted successfully!");
+                return true;
+            } else {
+                return false;
+            }
+        }
+    </script>
+
+</body>
+</html>

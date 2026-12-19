@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Animation</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            margin-top: 20px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>jQuery Animation</h2>
+
+    <button id="btn">Start Animation</button>
+
+    <div id="box"></div>
+
+    <script>
+        $(document).ready(function() {
+
+            $("#btn").click(function() {
+
+                $("#box")
+                    .animate({ width: "300px" }, 1000)
+                    .css("background-color", "green")
+                    .slideUp(1000)
+                    .delay(2000)
+                    .slideDown(1000);
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

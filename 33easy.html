@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Name Form</title>
+</head>
+<body>
+
+    <form>
+        <label>Enter your name:</label>
+        <input type="text" id="name" oninput="checkName()">
+        <span id="error" style="color:red;"></span>
+    </form>
+
+    <script>
+        function checkName() {
+            let name = document.getElementById("name").value;
+            let error = document.getElementById("error");
+
+            if (/^[a-zA-Z ]*$/.test(name)) {
+                error.textContent = "";
+            } else {
+                error.textContent = "Only letters are allowed!";
+            }
+        }
+    </script>
+
+</body>
+</html>
